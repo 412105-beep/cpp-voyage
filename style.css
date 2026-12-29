@@ -1,0 +1,81 @@
+/* 海底永遠是暗的，所以整個遊戲只有一套深色配色。 */
+:root{color-scheme:dark;--ink:#eafaf6;--soft:#a9cfd0;--deep:#061c26;--panel:#0c303b;--line:#2a5b66;--coral:#ff6a4d;--gold:#ffd43b;--ok:#7be0c6;--mono:"JetBrains Mono",Consolas,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.7 "Chiron GoRound TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(38px,6vw,64px);font-weight:900}h2{font-size:26px;font-weight:900}h3{font-size:17px}
+p{margin:0 0 10px}ul{margin:0 0 10px;padding-left:1.3em}
+code,pre,textarea{font-family:var(--mono);font-variant-ligatures:none}
+code{font-size:.88em;background:#1b4a56;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+button,.btn{font:inherit;font-weight:700;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover:not(:disabled),.btn:hover{border-color:var(--coral)}button:disabled{opacity:.45;cursor:not-allowed}
+.go{background:var(--coral);border-color:var(--coral);color:#2a0d06}.go:hover:not(:disabled){background:#ff8a72}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.art{width:100%;display:block;overflow:visible}.wait{padding:40px 16px;text-align:center}
+.star{width:18px;fill:#ffffff18;stroke:#7b9fa3}.star.on{fill:var(--gold);stroke:#b98a06}.stars{display:inline-flex;gap:1px}
+
+/* 首頁：從海溝（最下面）往海面（最上面） */
+.home{min-height:100vh;position:relative;overflow:clip;background:linear-gradient(#59c3c0,#1f8d97 14%,#0f6070 34%,#0a3f50 58%,#072a38 80%,#04161f);padding:clamp(24px,4vw,52px) max(5vw,16px) 90px}
+.home .rays{position:absolute;inset:0 0 auto;width:100%;height:70%;pointer-events:none}
+.home .floor{position:absolute;left:0;bottom:0;width:100%;height:110px}
+.home>div{position:relative;max-width:1120px;margin:auto}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 32px;margin-bottom:26px}
+.top>div{max-width:34em}.top h1{margin-bottom:10px;color:#fff}.top p{font-size:17px;font-weight:500}
+.top .go{font-size:18px;padding:10px 26px}
+.pod{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap-reverse;gap:18px 14px}
+.pod li{flex:0 0 calc((100% - 84px)/7)}
+.pod a,.pod .shut{display:block;text-align:center;text-decoration:none;color:inherit;border-radius:24px;padding:8px 4px}
+.pod a:hover .bub{border-color:#fff}
+.bub{position:relative;display:grid;place-items:center;width:min(100%,130px);aspect-ratio:1;margin:0 auto 6px;border-radius:50%;padding:17%;border:3px solid #ffffff55;background:radial-gradient(circle at 32% 26%,#ffffff55,#ffffff12 40%,#ffffff08)}
+.shut .art,.wait4 .bub>.art{filter:brightness(0) opacity(.5)}.shut .bub{border-style:dashed;border-color:#ffffff30}
+.saved .bub{border-color:transparent;background:none;padding:4%}
+.now .bub{border-color:var(--coral);box-shadow:0 0 0 6px #ff6a4d40}
+.now .me{position:absolute;width:58%;right:-22%;bottom:-12%}
+.pod b{display:block;line-height:1.3}.pod small{display:block;font-size:14px;color:#cfeae8}
+.foot{margin:34px 0 0;color:#cfeae8;font-size:15px}.foot a{color:#fff}
+
+/* 關卡 */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px max(16px,2vw);background:#0b4450}
+.bar h1{font-size:20px}.bar span{color:var(--soft);font-size:15px}.bar .stars{margin-left:auto}
+.play{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;padding:18px max(16px,2vw) 40px;max-width:1440px;margin:auto;align-items:start}
+.stage{border-radius:22px;overflow:hidden;background:#0a2029;position:sticky;top:14px}
+.stage>svg{display:block;width:100%;max-height:60vh}
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 16px;background:var(--panel)}
+.seas{display:flex;gap:6px;align-items:center}.seas button{width:44px;padding:0}.seas .on{border-color:var(--gold)}.seas .ok{background:#17695c;border-color:#17695c}.seas .on.ok{border-color:var(--gold)}.seas .no{background:#8a2f1d}
+.hud label{display:flex;align-items:center;gap:8px;margin-left:auto;min-height:44px}
+.hud input{accent-color:var(--coral);width:110px}
+.msg{padding:14px 16px;min-height:78px;background:#0f3844}.msg p{margin:0}.msg p+p{margin-top:6px}
+.msg.bad{background:#4a2018}.msg.good{background:#12473f}.msg pre{margin:6px 0 0;white-space:pre-wrap;font-size:14px;color:#ffd2c6;overflow-wrap:anywhere}
+.d{transition:transform var(--t,.28s) ease-in-out}.gate{transition:transform .25s}.gate.open{transform:translateY(-44px)}
+.pearl{transition:opacity .2s}.pearl.got{opacity:0}
+.bump{animation:bump .3s}@keyframes bump{30%{transform:translate(5px,0)}60%{transform:translate(-5px,0)}}
+.brief{margin-bottom:12px}.brief h2{margin-bottom:4px}.brief .topic{color:var(--gold);font-weight:700;margin-bottom:8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.hints{margin:0;padding:0;list-style:none}.hints li{background:#123f4b;border-radius:12px;padding:10px 14px;margin-bottom:8px}
+details{border:2px solid var(--line);border-radius:12px;padding:0 14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+dl{margin:0 0 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}dd{margin:0;color:var(--soft)}
+.ed{display:grid;grid-template-columns:46px minmax(0,1fr);background:#041820;border-radius:14px;overflow:hidden;border:2px solid var(--line);font:15px/25px var(--mono)}
+.ed:focus-within{border-color:var(--coral)}
+.ed pre,.ed textarea{margin:0;font:inherit;font-variant-ligatures:none;padding:12px 10px;white-space:pre;tab-size:4}
+.nums{text-align:right;color:#5f8a93;background:#07232d}.nums .cur{color:var(--gold)}.nums .err{color:var(--coral)}
+.src{overflow-x:auto;position:relative}.src>div{position:relative;min-width:100%;width:max-content}
+.src textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;border:0;outline:0;background:none;color:transparent;caret-color:#fff;overflow:hidden;font-size:15px}
+.src pre{position:relative;pointer-events:none;min-height:300px;padding-right:60px}
+.mark{position:absolute;left:0;right:0;height:25px;background:#ffd43b2e}.mark.e{background:#ff6a4d50}
+.k{color:#ff9f8a}.ty{color:#7fd8e8}.s{color:#ffe08a}.n{color:#c5b3ff}.c{color:#7fa3a8}.p{color:#9fe3b4}
+
+dialog{border:0;border-radius:26px;background:#0f4d5a;color:var(--ink);padding:26px;max-width:min(460px,calc(100vw - 32px));text-align:center}
+dialog::backdrop{background:#02101699}dialog .art{width:170px;margin:0 auto 8px}dialog h2{font-size:30px;margin-bottom:8px}dialog .tools{justify-content:center;margin-bottom:0}dialog .star{width:34px}
+.bob{animation:bob 3.4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-7px)}}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}.stage{position:static}.brief{order:-1}.play>section:not(.stage){display:contents}.brief{margin-bottom:0}.stage{order:0}.work{order:1}}
+@media(max-width:620px){.pod li{flex-basis:calc((100% - 42px)/4)}.pod small{display:none}.pod b{font-size:14px}.ed{font-size:16px}.src textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 詳細解釋 */
+#why{margin-bottom:10px}.why{padding-bottom:8px}.why h3{margin:20px 0 8px;color:var(--gold)}.why h3:first-child{margin-top:4px}
+.why pre{margin:0;padding:8px 12px;background:#041820;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.6}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.steps{list-style:none;padding:0;margin:0}.steps li{margin-bottom:12px}.steps p{margin:4px 2px 0}
+.steps .x pre{background:#3a1a15;color:#ffd2c6}.why details{margin-bottom:8px}.why summary{padding:8px 0}.lock{color:var(--soft)}
+/* 猜打錯字 */
+.guess{margin-top:14px;padding-top:12px;border-top:2px solid #ffffff2b}.guess h3{color:var(--gold);margin-bottom:6px}.guess>div{display:grid;gap:8px;margin-top:10px}
+.guess button{justify-content:flex-start;text-align:left;flex-wrap:wrap;gap:2px 12px}.guess small{font-size:14px;color:var(--soft)}.guess code{background:none;padding:0;font-size:15px;white-space:pre-wrap}
+del{color:#ff9f8a;margin-right:4px}ins{text-decoration:none;background:#1f7d6b;color:#fff;border-radius:4px;padding:0 3px}
